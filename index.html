@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>REDLINE Controller</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #090d14;
+  --panel: #111925;
+  --border: #253346;
+  --red: #ff3d4f;
+  --text: #f3f6fc;
+  --muted: #8290a4;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #172435, var(--bg) 65%);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  overflow: hidden;
+}
+
+.app {
+  width: min(100%, 1100px);
+  min-height: 100vh;
+  margin: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.logo {
+  font: 800 25px Orbitron, sans-serif;
+  letter-spacing: 3px;
+}
+
+.logo span { color: var(--red); }
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #687487;
+  border-radius: 50%;
+}
+
+.dot.online {
+  background: #37e69b;
+  box-shadow: 0 0 12px #37e69b;
+}
+
+.connect {
+  background: var(--red);
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 17px;
+  color: white;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.connection-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.connection-text {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  min-height: 0;
+}
+
+.panel {
+  background: linear-gradient(145deg, #141f2d, #0e1621);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.panel-title {
+  font: 700 11px Orbitron, sans-serif;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.steering-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wheel {
+  width: min(35vw, 190px);
+  aspect-ratio: 1;
+  border: 12px solid #344358;
+  border-radius: 50%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #101824;
+  box-shadow: inset 0 0 25px #0008, 0 0 20px #0005;
+}
+
+.wheel::before,
+.wheel::after {
+  content: "";
+  position: absolute;
+  background: #344358;
+  border-radius: 5px;
+}
+
+.wheel::before {
+  width: 12px;
+  height: 75%;
+}
+
+.wheel::after {
+  width: 75%;
+  height: 12px;
+}
+
+.wheel-center {
+  z-index: 1;
+  background: var(--red);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 12px Orbitron;
+}
+
+.readout {
+  font: 700 12px Orbitron;
+  color: var(--red);
+}
+
+.calibrate {
+  border: 1px solid var(--border);
+  background: #1c2a3a;
+  color: white;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-weight: 700;
+}
+
+.pedals {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.pedal {
+  width: 45%;
+  height: 70%;
+  max-height: 230px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: linear-gradient(160deg, #253449, #111b29);
+  color: white;
+  font: 800 12px Orbitron;
+  letter-spacing: 1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  touch-action: none;
+}
+
+.pedal .symbol {
+  font-size: 25px;
+}
+
+.pedal.active {
+  background: #263d50;
+  border-color: #48a6ff;
+  transform: scale(.97);
+}
+
+.pedal.brake.active {
+  border-color: var(--red);
+  background: #51232c;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 75px);
+  grid-template-rows: repeat(2, 75px);
+  justify-content: center;
+  align-content: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.game-button {
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  font: 800 19px Orbitron;
+  box-shadow: inset 0 -5px 0 #0005, 0 5px 15px #0005;
+  touch-action: none;
+}
+
+.game-button:active,
+.game-button.active {
+  transform: scale(.92);
+  filter: brightness(1.3);
+}
+
+.a { background: #159d68; }
+.b { background: #d83d4a; }
+.x { background: #2679d9; }
+.y { background: #d6a52a; }
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+  padding: 4px 2px;
+}
+
+@media (orientation: landscape) and (max-height: 550px) {
+  .app {
+    min-height: 100dvh;
+    padding: 10px 16px;
+    gap: 8px;
+  }
+
+  .logo { font-size: 19px; }
+  .connection-panel { padding: 8px 12px; }
+  main { gap: 9px; }
+  .panel { padding: 10px; }
+  .wheel { width: min(28vh, 145px); }
+  .buttons {
+    grid-template-columns: repeat(2, 58px);
+    grid-template-rows: repeat(2, 58px);
+    gap: 8px;
+  }
+}
+
+@media (max-width: 650px) and (orientation: portrait) {
+  body { overflow: auto; }
+  .app { min-height: 100dvh; }
+  main { grid-template-columns: 1fr 1fr; }
+  .steering-panel { grid-column: span 2; min-height: 260px; }
+  .pedal-panel, .button-panel { min-height: 220px; }
+  .wheel { width: 150px; }
+  .pedal { height: 150px; }
+  .buttons {
+    grid-template-columns: repeat(2, 62px);
+    grid-template-rows: repeat(2, 62px);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<header>
+  <div class="logo">RED<span>LINE</span></div>
+  <div class="status">
+    <div class="dot" id="dot"></div>
+    <span id="statusText">DISCONNECTED</span>
+  </div>
+</header>
+
+<div class="connection-panel">
+  <div>
+    <div class="small">PC CONNECTION</div>
+    <div class="connection-text" id="connectionText">Waiting for connection</div>
+  </div>
+  <button class="connect" id="connectBtn">CONNECT</button>
+</div>
+
+<main>
+
+  <section class="panel steering-panel">
+    <div class="panel-title">01 / STEERING</div>
+    <div class="steering-area">
+      <div class="wheel" id="wheel">
+        <div class="wheel-center">RL</div>
+      </div>
+      <div class="readout" id="steerValue">0.00</div>
+      <button class="calibrate" id="calibrateBtn">CALIBRATE GYRO</button>
+    </div>
+  </section>
+
+  <section class="panel pedal-panel">
+    <div class="panel-title">02 / PEDALS</div>
+    <div class="pedals">
+      <button class="pedal brake" id="brake">
+        <span class="symbol">▰</span>
+        BRAKE
+      </button>
+      <button class="pedal" id="throttle">
+        <span class="symbol">▲</span>
+        THROTTLE
+      </button>
+    </div>
+  </section>
+
+  <section class="panel button-panel">
+    <div class="panel-title">03 / ACTIONS</div>
+    <div class="buttons">
+      <button class="game-button y" data-button="y">Y</button>
+      <button class="game-button b" data-button="b">B</button>
+      <button class="game-button x" data-button="x">X</button>
+      <button class="game-button a" data-button="a">A</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>REDLINE CONTROLLER SYSTEM</span>
+  <span>ANALOG INPUT / WIRELESS</span>
+</footer>
+
+</div>
+
+<script>
+const WS_URL = "wss://jennifer-organisms-slim-laundry.trycloudflare.com/ws";
+
+let socket = null;
+let token = "";
+let authenticated = false;
+
+let steering = 0;
+let gyroBaseline = null;
+let gyroAvailable = false;
+
+let throttle = 0;
+let brake = 0;
+
+const buttons = {
+  a: false,
+  b: false,
+  x: false,
+  y: false
+};
+
+const dot = document.getElementById("dot");
+const statusText = document.getElementById("statusText");
+const connectionText = document.getElementById("connectionText");
+const connectBtn = document.getElementById("connectBtn");
+const wheel = document.getElementById("wheel");
+
+function updateStatus(online, message) {
+  dot.classList.toggle("online", online);
+  statusText.textContent = online ? "CONNECTED" : "DISCONNECTED";
+  connectionText.textContent = message;
+  connectBtn.textContent = online ? "DISCONNECT" : "CONNECT";
+}
+
+function connectPC() {
+  if (socket && socket.readyState <= WebSocket.OPEN) {
+    socket.close();
+    return;
+  }
+
+  token = prompt("Enter the authentication token from your PC:");
+  if (!token) return;
+
+  socket = new WebSocket(WS_URL);
+
+  updateStatus(false, "Connecting to PC...");
+
+  socket.onopen = () => {
+    socket.send(JSON.stringify({
+      type: "auth",
+      token: token
+    }));
+  };
+
+  socket.onmessage = (event) => {
+    let data;
+
+    try {
+      data = JSON.parse(event.data);
+    } catch {
+      return;
+    }
+
+    if (data.type === "connected" && data.status === "ok") {
+      authenticated = true;
+      updateStatus(true, "REDLINE is connected");
+    }
+  };
+
+  socket.onerror = () => {
+    updateStatus(false, "Connection error");
+  };
+
+  socket.onclose = () => {
+    authenticated = false;
+    updateStatus(false, "Connection closed");
+  };
+}
+
+connectBtn.addEventListener("click", connectPC);
+
+function sendControllerState() {
+  if (!authenticated || !socket || socket.readyState !== WebSocket.OPEN) {
+    return;
+  }
+
+  socket.send(JSON.stringify({
+    type: "gamepad",
+    axes: {
+      lx: steering,
+      ly: 0
+    },
+    triggers: {
+      lt: brake,
+      rt: throttle
+    },
+    buttons: {
+      a: buttons.a,
+      b: buttons.b,
+      x: buttons.x,
+      y: buttons.y
+    }
+  }));
+}
+
+setInterval(sendControllerState, 30);
+
+function updateSteering(value) {
+  steering = Math.max(-1, Math.min(1, value));
+
+  document.getElementById("steerValue").textContent =
+    steering.toFixed(2);
+
+  wheel.style.transform =
+    `rotate(${steering * 135}deg)`;
+}
+
+function handleOrientation(event) {
+  if (gyroBaseline === null || event.gamma === null) return;
+
+  const difference = event.gamma - gyroBaseline;
+  updateSteering(difference / 35);
+}
+
+async function enableGyro() {
+  try {
+    if (
+      typeof DeviceOrientationEvent !== "undefined" &&
+      typeof DeviceOrientationEvent.requestPermission === "function"
+    ) {
+      const permission =
+        await DeviceOrientationEvent.requestPermission();
+
+      if (permission !== "granted") {
+        alert("Gyroscope permission was not granted.");
+        return;
+      }
+    }
+
+    window.addEventListener("deviceorientation", handleOrientation);
+
+    document.getElementById("calibrateBtn").textContent =
+      "HOLD PHONE LEVEL...";
+
+    setTimeout(() => {
+      if (typeof window.lastGamma === "number") {
+        gyroBaseline = window.lastGamma;
+      }
+    }, 100);
+
+    window.addEventListener("deviceorientation", (event) => {
+      if (event.gamma !== null) {
+        window.lastGamma = event.gamma;
+      }
+    });
+
+    setTimeout(() => {
+      if (typeof window.lastGamma === "number") {
+        gyroBaseline = window.lastGamma;
+        gyroAvailable = true;
+        document.getElementById("calibrateBtn").textContent =
+          "GYRO CALIBRATED";
+      } else {
+        document.getElementById("calibrateBtn").textContent =
+          "GYRO UNAVAILABLE";
+      }
+    }, 500);
+
+  } catch (error) {
+    alert("Could not access the gyroscope: " + error.message);
+  }
+}
+
+document.getElementById("calibrateBtn")
+  .addEventListener("click", enableGyro);
+
+function setupPedal(id, type) {
+  const element = document.getElementById(id);
+
+  const press = (event) => {
+    event.preventDefault();
+
+    if (type === "throttle") throttle = 1;
+    if (type === "brake") brake = 1;
+
+    element.classList.add("active");
+
+    try {
+      element.setPointerCapture(event.pointerId);
+    } catch {}
+  };
+
+  const release = (event) => {
+    if (type === "throttle") throttle = 0;
+    if (type === "brake") brake = 0;
+
+    element.classList.remove("active");
+  };
+
+  element.addEventListener("pointerdown", press);
+  element.addEventListener("pointerup", release);
+  element.addEventListener("pointercancel", release);
+  element.addEventListener("lostpointercapture", release);
+}
+
+setupPedal("throttle", "throttle");
+setupPedal("brake", "brake");
+
+document.querySelectorAll(".game-button").forEach((element) => {
+  const name = element.dataset.button;
+
+  const press = (event) => {
+    event.preventDefault();
+    buttons[name] = true;
+    element.classList.add("active");
+
+    try {
+      element.setPointerCapture(event.pointerId);
+    } catch {}
+  };
+
+  const release = () => {
+    buttons[name] = false;
+    element.classList.remove("active");
+  };
+
+  element.addEventListener("pointerdown", press);
+  element.addEventListener("pointerup", release);
+  element.addEventListener("pointercancel", release);
+  element.addEventListener("lostpointercapture", release);
+});
+
+window.addEventListener("blur", () => {
+  throttle = 0;
+  brake = 0;
+
+  Object.keys(buttons).forEach(key => buttons[key] = false);
+
+  document.querySelectorAll(".active").forEach(element => {
+    element.classList.remove("active");
+  });
+});
+</script>
+
+</body>
+</html>
