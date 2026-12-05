@@ -3,322 +3,514 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#090d14">
 <title>REDLINE Controller</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg: #090d14;
-  --panel: #111925;
-  --border: #253346;
-  --red: #ff3d4f;
-  --text: #f3f6fc;
-  --muted: #8290a4;
+  --bg:#090d14;
+  --panel:#111925;
+  --border:#253346;
+  --red:#ff3d4f;
+  --text:#f3f6fc;
+  --muted:#8290a4;
 }
 
 * {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+
+html, body {
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: radial-gradient(ellipse at top, #172435, var(--bg) 65%);
-  color: var(--text);
-  font-family: Inter, sans-serif;
-  overflow: hidden;
+  background:radial-gradient(ellipse at top,#172435,var(--bg) 65%);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  overscroll-behavior:none;
+}
+
+button {
+  cursor:pointer;
+  font-family:inherit;
+  -webkit-appearance:none;
 }
 
 .app {
-  width: min(100%, 1100px);
-  min-height: 100vh;
-  margin: auto;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  width:min(100%,1100px);
+  height:100vh;
+  height:100dvh;
+  margin:auto;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
 }
 
 header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-shrink:0;
 }
 
 .logo {
-  font: 800 25px Orbitron, sans-serif;
-  letter-spacing: 3px;
+  font:800 25px Orbitron,sans-serif;
+  letter-spacing:3px;
 }
 
-.logo span { color: var(--red); }
+.logo span {color:var(--red);}
 
 .status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
-  background: #687487;
-  border-radius: 50%;
+  width:8px;
+  height:8px;
+  background:#687487;
+  border-radius:50%;
 }
 
 .dot.online {
-  background: #37e69b;
-  box-shadow: 0 0 12px #37e69b;
+  background:#37e69b;
+  box-shadow:0 0 12px #37e69b;
 }
 
 .connect {
-  background: var(--red);
-  border: 0;
-  border-radius: 9px;
-  padding: 11px 17px;
-  color: white;
-  font-weight: 800;
-  letter-spacing: 1px;
+  background:var(--red);
+  border:0;
+  border-radius:9px;
+  padding:11px 17px;
+  color:white;
+  font-weight:800;
+  letter-spacing:1px;
 }
 
 .connection-panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:10px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-shrink:0;
 }
 
 .small {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 1px;
-  font-weight: 700;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+  font-weight:700;
 }
 
 .connection-text {
-  font-size: 12px;
-  font-weight: 600;
-  margin-top: 4px;
+  font-size:12px;
+  font-weight:600;
+  margin-top:4px;
 }
 
 main {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 12px;
-  min-height: 0;
+  flex:1;
+  min-height:0;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
 }
 
 .panel {
-  background: linear-gradient(145deg, #141f2d, #0e1621);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-width: 0;
+  background:linear-gradient(145deg,#141f2d,#0e1621);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
 }
 
 .panel-title {
-  font: 700 11px Orbitron, sans-serif;
-  letter-spacing: 1.5px;
-  color: var(--muted);
+  font:700 11px Orbitron,sans-serif;
+  letter-spacing:1.5px;
+  color:var(--muted);
+  flex-shrink:0;
 }
 
 .steering-area {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 12px;
+  flex:1;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:9px;
 }
 
 .wheel {
-  width: min(35vw, 190px);
-  aspect-ratio: 1;
-  border: 12px solid #344358;
-  border-radius: 50%;
-  position: relative;
-  display: grid;
-  place-items: center;
-  background: #101824;
-  box-shadow: inset 0 0 25px #0008, 0 0 20px #0005;
+  width:min(35vw,190px);
+  max-width:100%;
+  aspect-ratio:1;
+  flex-shrink:1;
+  border:12px solid #344358;
+  border-radius:50%;
+  position:relative;
+  display:grid;
+  place-items:center;
+  background:#101824;
+  box-shadow:inset 0 0 25px #0008,0 0 20px #0005;
+  transition:transform .06s linear;
 }
 
 .wheel::before,
 .wheel::after {
-  content: "";
-  position: absolute;
-  background: #344358;
-  border-radius: 5px;
+  content:"";
+  position:absolute;
+  background:#344358;
+  border-radius:5px;
 }
 
 .wheel::before {
-  width: 12px;
-  height: 75%;
+  width:12px;
+  height:75%;
 }
 
 .wheel::after {
-  width: 75%;
-  height: 12px;
+  width:75%;
+  height:12px;
 }
 
 .wheel-center {
-  z-index: 1;
-  background: var(--red);
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font: 800 12px Orbitron;
+  z-index:1;
+  background:var(--red);
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font:800 12px Orbitron;
 }
 
 .readout {
-  font: 700 12px Orbitron;
-  color: var(--red);
+  font:700 12px Orbitron;
+  color:var(--red);
 }
 
 .calibrate {
-  border: 1px solid var(--border);
-  background: #1c2a3a;
-  color: white;
-  border-radius: 8px;
-  padding: 10px 15px;
-  font-weight: 700;
+  border:1px solid var(--border);
+  background:#1c2a3a;
+  color:white;
+  border-radius:8px;
+  padding:9px 12px;
+  font-size:11px;
+  font-weight:700;
+  flex-shrink:0;
 }
 
 .pedals {
-  display: flex;
-  gap: 12px;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
+  display:flex;
+  gap:12px;
+  flex:1;
+  min-height:0;
+  align-items:center;
+  justify-content:center;
+  padding-top:8px;
 }
 
 .pedal {
-  width: 45%;
-  height: 70%;
-  max-height: 230px;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  background: linear-gradient(160deg, #253449, #111b29);
-  color: white;
-  font: 800 12px Orbitron;
-  letter-spacing: 1px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  touch-action: none;
+  width:45%;
+  height:85%;
+  max-height:230px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:linear-gradient(160deg,#253449,#111b29);
+  color:white;
+  font:800 12px Orbitron;
+  letter-spacing:1px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  touch-action:none;
 }
 
-.pedal .symbol {
-  font-size: 25px;
-}
+.pedal .symbol {font-size:25px;}
 
 .pedal.active {
-  background: #263d50;
-  border-color: #48a6ff;
-  transform: scale(.97);
+  background:#263d50;
+  border-color:#48a6ff;
+  transform:scale(.97);
 }
 
 .pedal.brake.active {
-  border-color: var(--red);
-  background: #51232c;
+  border-color:var(--red);
+  background:#51232c;
 }
 
 .buttons {
-  display: grid;
-  grid-template-columns: repeat(2, 75px);
-  grid-template-rows: repeat(2, 75px);
-  justify-content: center;
-  align-content: center;
-  gap: 12px;
-  flex: 1;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,75px));
+  grid-template-rows:repeat(2,minmax(0,75px));
+  justify-content:center;
+  align-content:center;
+  gap:12px;
+  flex:1;
+  min-height:0;
 }
 
 .game-button {
-  border: 0;
-  border-radius: 50%;
-  color: white;
-  font: 800 19px Orbitron;
-  box-shadow: inset 0 -5px 0 #0005, 0 5px 15px #0005;
-  touch-action: none;
+  width:100%;
+  aspect-ratio:1;
+  border:0;
+  border-radius:50%;
+  color:white;
+  font:800 19px Orbitron;
+  box-shadow:inset 0 -5px 0 #0005,0 5px 15px #0005;
+  touch-action:none;
 }
 
 .game-button:active,
 .game-button.active {
-  transform: scale(.92);
-  filter: brightness(1.3);
+  transform:scale(.92);
+  filter:brightness(1.3);
 }
 
-.a { background: #159d68; }
-.b { background: #d83d4a; }
-.x { background: #2679d9; }
-.y { background: #d6a52a; }
+.a {background:#159d68;}
+.b {background:#d83d4a;}
+.x {background:#2679d9;}
+.y {background:#d6a52a;}
 
 footer {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 10px;
-  padding: 4px 2px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  color:var(--muted);
+  font-size:10px;
+  padding:3px 2px;
+  flex-shrink:0;
 }
 
-@media (orientation: landscape) and (max-height: 550px) {
+/* LANDSCAPE PHONE */
+@media (orientation:landscape) {
+
   .app {
-    min-height: 100dvh;
-    padding: 10px 16px;
-    gap: 8px;
+    width:100%;
+    height:100dvh;
+    min-height:0;
+    padding:8px 12px;
+    gap:6px;
   }
 
-  .logo { font-size: 19px; }
-  .connection-panel { padding: 8px 12px; }
-  main { gap: 9px; }
-  .panel { padding: 10px; }
-  .wheel { width: min(28vh, 145px); }
+  header {
+    min-height:25px;
+  }
+
+  .logo {
+    font-size:19px;
+  }
+
+  .connection-panel {
+    padding:6px 10px;
+    border-radius:10px;
+  }
+
+  .connect {
+    padding:7px 13px;
+    font-size:11px;
+  }
+
+  main {
+    grid-template-columns:1.05fr 1fr 1fr;
+    gap:8px;
+  }
+
+  .panel {
+    padding:8px;
+    border-radius:12px;
+  }
+
+  .panel-title {
+    font-size:9px;
+  }
+
+  .steering-area {
+    gap:5px;
+  }
+
+  .wheel {
+    width:min(24vh,140px,32vw);
+    border-width:9px;
+  }
+
+  .wheel-center {
+    width:38px;
+    height:38px;
+    font-size:10px;
+  }
+
+  .wheel::before {width:9px;}
+  .wheel::after {height:9px;}
+
+  .readout {
+    font-size:10px;
+  }
+
+  .calibrate {
+    padding:6px 9px;
+    font-size:9px;
+  }
+
+  .pedals {
+    gap:8px;
+  }
+
+  .pedal {
+    width:46%;
+    height:90%;
+    font-size:10px;
+    gap:7px;
+  }
+
+  .pedal .symbol {
+    font-size:19px;
+  }
+
   .buttons {
-    grid-template-columns: repeat(2, 58px);
-    grid-template-rows: repeat(2, 58px);
-    gap: 8px;
+    grid-template-columns:repeat(2,min(16vh,60px));
+    grid-template-rows:repeat(2,min(16vh,60px));
+    gap:7px;
+  }
+
+  .game-button {
+    font-size:15px;
+  }
+
+  footer {
+    font-size:8px;
   }
 }
 
-@media (max-width: 650px) and (orientation: portrait) {
-  body { overflow: auto; }
-  .app { min-height: 100dvh; }
-  main { grid-template-columns: 1fr 1fr; }
-  .steering-panel { grid-column: span 2; min-height: 260px; }
-  .pedal-panel, .button-panel { min-height: 220px; }
-  .wheel { width: 150px; }
-  .pedal { height: 150px; }
-  .buttons {
-    grid-template-columns: repeat(2, 62px);
-    grid-template-rows: repeat(2, 62px);
+/* SMALL PORTRAIT PHONE */
+@media (max-width:650px) and (orientation:portrait) {
+
+  html,body {
+    height:auto;
+    min-height:100%;
+    overflow:auto;
   }
+
+  .app {
+    height:auto;
+    min-height:100dvh;
+    padding:12px;
+    gap:10px;
+  }
+
+  main {
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto auto;
+    gap:9px;
+  }
+
+  .steering-panel {
+    grid-column:span 2;
+    min-height:250px;
+  }
+
+  .pedal-panel,
+  .button-panel {
+    min-height:210px;
+  }
+
+  .wheel {
+    width:145px;
+  }
+
+  .pedal {
+    height:150px;
+  }
+
+  .buttons {
+    grid-template-columns:repeat(2,62px);
+    grid-template-rows:repeat(2,62px);
+    gap:9px;
+  }
+}
+
+/* VERY SHORT LANDSCAPE SCREENS */
+@media (orientation:landscape) and (max-height:380px) {
+
+  .app {
+    padding:5px 9px;
+    gap:4px;
+  }
+
+  .logo {font-size:16px;}
+
+  .connection-panel {
+    padding:4px 8px;
+  }
+
+  .panel {
+    padding:6px;
+  }
+
+  .wheel {
+    width:min(20vh,105px);
+    border-width:7px;
+  }
+
+  .wheel-center {
+    width:30px;
+    height:30px;
+  }
+
+  .buttons {
+    grid-template-columns:repeat(2,min(14vh,48px));
+    grid-template-rows:repeat(2,min(14vh,48px));
+    gap:5px;
+  }
+
+  .pedal .symbol {font-size:16px;}
+
+  .calibrate {
+    padding:4px 7px;
+  }
+
+  footer {font-size:7px;}
+}
+
+button {
+  touch-action:none;
 }
 </style>
 </head>
-<body>
 
+<body>
 <div class="app">
 
 <header>
   <div class="logo">RED<span>LINE</span></div>
+
   <div class="status">
     <div class="dot" id="dot"></div>
     <span id="statusText">DISCONNECTED</span>
@@ -328,8 +520,11 @@ footer {
 <div class="connection-panel">
   <div>
     <div class="small">PC CONNECTION</div>
-    <div class="connection-text" id="connectionText">Waiting for connection</div>
+    <div class="connection-text" id="connectionText">
+      Waiting for connection
+    </div>
   </div>
+
   <button class="connect" id="connectBtn">CONNECT</button>
 </div>
 
@@ -337,22 +532,29 @@ footer {
 
   <section class="panel steering-panel">
     <div class="panel-title">01 / STEERING</div>
+
     <div class="steering-area">
       <div class="wheel" id="wheel">
         <div class="wheel-center">RL</div>
       </div>
+
       <div class="readout" id="steerValue">0.00</div>
-      <button class="calibrate" id="calibrateBtn">CALIBRATE GYRO</button>
+
+      <button class="calibrate" id="calibrateBtn">
+        CALIBRATE GYRO
+      </button>
     </div>
   </section>
 
   <section class="panel pedal-panel">
     <div class="panel-title">02 / PEDALS</div>
+
     <div class="pedals">
       <button class="pedal brake" id="brake">
         <span class="symbol">▰</span>
         BRAKE
       </button>
+
       <button class="pedal" id="throttle">
         <span class="symbol">▲</span>
         THROTTLE
@@ -362,6 +564,7 @@ footer {
 
   <section class="panel button-panel">
     <div class="panel-title">03 / ACTIONS</div>
+
     <div class="buttons">
       <button class="game-button y" data-button="y">Y</button>
       <button class="game-button b" data-button="b">B</button>
@@ -389,15 +592,28 @@ let authenticated = false;
 let steering = 0;
 let gyroBaseline = null;
 let gyroAvailable = false;
+let gyroEnabled = false;
 
 let throttle = 0;
 let brake = 0;
 
+let lastOrientationEvent = null;
+let calibrationSamples = [];
+let calibrating = false;
+
+const MAX_TILT = 35;
+const MAX_STEERING = 1;
+const DEADZONE = 1.2;
+const SMOOTHING = 0.22;
+
+// Change to -1 if your steering direction is reversed.
+const STEERING_DIRECTION = 1;
+
 const buttons = {
-  a: false,
-  b: false,
-  x: false,
-  y: false
+  a:false,
+  b:false,
+  x:false,
+  y:false
 };
 
 const dot = document.getElementById("dot");
@@ -405,35 +621,42 @@ const statusText = document.getElementById("statusText");
 const connectionText = document.getElementById("connectionText");
 const connectBtn = document.getElementById("connectBtn");
 const wheel = document.getElementById("wheel");
+const steerValue = document.getElementById("steerValue");
+const calibrateBtn = document.getElementById("calibrateBtn");
 
-function updateStatus(online, message) {
-  dot.classList.toggle("online", online);
+function updateStatus(online,message) {
+  dot.classList.toggle("online",online);
   statusText.textContent = online ? "CONNECTED" : "DISCONNECTED";
   connectionText.textContent = message;
   connectBtn.textContent = online ? "DISCONNECT" : "CONNECT";
 }
 
+/* CONNECTION */
+
 function connectPC() {
+
   if (socket && socket.readyState <= WebSocket.OPEN) {
     socket.close();
     return;
   }
 
   token = prompt("Enter the authentication token from your PC:");
+
   if (!token) return;
 
   socket = new WebSocket(WS_URL);
 
-  updateStatus(false, "Connecting to PC...");
+  updateStatus(false,"Connecting to PC...");
 
   socket.onopen = () => {
     socket.send(JSON.stringify({
-      type: "auth",
-      token: token
+      type:"auth",
+      token:token
     }));
   };
 
   socket.onmessage = (event) => {
+
     let data;
 
     try {
@@ -444,121 +667,251 @@ function connectPC() {
 
     if (data.type === "connected" && data.status === "ok") {
       authenticated = true;
-      updateStatus(true, "REDLINE is connected");
+      updateStatus(true,"REDLINE is connected");
     }
   };
 
   socket.onerror = () => {
-    updateStatus(false, "Connection error");
+    updateStatus(false,"Connection error");
   };
 
   socket.onclose = () => {
     authenticated = false;
-    updateStatus(false, "Connection closed");
+    updateStatus(false,"Connection closed");
   };
 }
 
-connectBtn.addEventListener("click", connectPC);
+connectBtn.addEventListener("click",connectPC);
+
+/* GAMEPAD DATA */
 
 function sendControllerState() {
-  if (!authenticated || !socket || socket.readyState !== WebSocket.OPEN) {
+
+  if (!authenticated || !socket ||
+      socket.readyState !== WebSocket.OPEN) {
     return;
   }
 
   socket.send(JSON.stringify({
-    type: "gamepad",
-    axes: {
-      lx: steering,
-      ly: 0
+    type:"gamepad",
+
+    axes:{
+      lx:steering,
+      ly:0
     },
-    triggers: {
-      lt: brake,
-      rt: throttle
+
+    triggers:{
+      lt:brake,
+      rt:throttle
     },
-    buttons: {
-      a: buttons.a,
-      b: buttons.b,
-      x: buttons.x,
-      y: buttons.y
+
+    buttons:{
+      a:buttons.a,
+      b:buttons.b,
+      x:buttons.x,
+      y:buttons.y
     }
   }));
 }
 
-setInterval(sendControllerState, 30);
+setInterval(sendControllerState,30);
+
+/* STEERING */
 
 function updateSteering(value) {
-  steering = Math.max(-1, Math.min(1, value));
 
-  document.getElementById("steerValue").textContent =
-    steering.toFixed(2);
+  steering = Math.max(-1,Math.min(1,value));
+
+  steerValue.textContent = steering.toFixed(2);
 
   wheel.style.transform =
-    `rotate(${steering * 135}deg)`;
+    `rotate(${steering * 90}deg)`;
+}
+
+/* ORIENTATION HANDLING */
+
+function getScreenAngle() {
+
+  if (screen.orientation &&
+      typeof screen.orientation.angle === "number") {
+    return ((screen.orientation.angle % 360) + 360) % 360;
+  }
+
+  return ((window.orientation || 0) + 360) % 360;
+}
+
+function getHorizontalTilt(event) {
+
+  const angle = getScreenAngle();
+
+  if (angle === 90) {
+    return event.beta;
+  }
+
+  if (angle === 270) {
+    return -event.beta;
+  }
+
+  return event.gamma;
 }
 
 function handleOrientation(event) {
-  if (gyroBaseline === null || event.gamma === null) return;
 
-  const difference = event.gamma - gyroBaseline;
-  updateSteering(difference / 35);
+  if (event.beta === null || event.gamma === null) return;
+
+  lastOrientationEvent = event;
+
+  const tilt = getHorizontalTilt(event);
+
+  if (tilt === null || !Number.isFinite(tilt)) return;
+
+  if (calibrating) {
+    calibrationSamples.push(tilt);
+    return;
+  }
+
+  if (gyroBaseline === null || !gyroEnabled) return;
+
+  let difference = tilt - gyroBaseline;
+
+  if (Math.abs(difference) < DEADZONE) {
+    difference = 0;
+  } else {
+    difference -= Math.sign(difference) * DEADZONE;
+  }
+
+  let target = (difference / MAX_TILT) * STEERING_DIRECTION;
+
+  target = Math.max(
+    -MAX_STEERING,
+    Math.min(MAX_STEERING,target)
+  );
+
+  const smoothed =
+    steering + (target - steering) * SMOOTHING;
+
+  updateSteering(smoothed);
 }
 
-async function enableGyro() {
-  try {
-    if (
-      typeof DeviceOrientationEvent !== "undefined" &&
-      typeof DeviceOrientationEvent.requestPermission === "function"
-    ) {
-      const permission =
-        await DeviceOrientationEvent.requestPermission();
+/* GYROSCOPE SETUP */
 
-      if (permission !== "granted") {
-        alert("Gyroscope permission was not granted.");
+async function enableGyro() {
+
+  try {
+
+    if (!gyroEnabled) {
+
+      if (typeof DeviceOrientationEvent === "undefined") {
+        alert("Device orientation is not supported.");
         return;
       }
+
+      if (
+        typeof DeviceOrientationEvent.requestPermission === "function"
+      ) {
+
+        const permission =
+          await DeviceOrientationEvent.requestPermission();
+
+        if (permission !== "granted") {
+          alert("Gyroscope permission was not granted.");
+          return;
+        }
+      }
+
+      window.addEventListener(
+        "deviceorientation",
+        handleOrientation,
+        true
+      );
+
+      gyroEnabled = true;
+      gyroAvailable = true;
     }
 
-    window.addEventListener("deviceorientation", handleOrientation);
+    calibrateGyro();
 
-    document.getElementById("calibrateBtn").textContent =
-      "HOLD PHONE LEVEL...";
+  } catch(error) {
 
-    setTimeout(() => {
-      if (typeof window.lastGamma === "number") {
-        gyroBaseline = window.lastGamma;
-      }
-    }, 100);
-
-    window.addEventListener("deviceorientation", (event) => {
-      if (event.gamma !== null) {
-        window.lastGamma = event.gamma;
-      }
-    });
-
-    setTimeout(() => {
-      if (typeof window.lastGamma === "number") {
-        gyroBaseline = window.lastGamma;
-        gyroAvailable = true;
-        document.getElementById("calibrateBtn").textContent =
-          "GYRO CALIBRATED";
-      } else {
-        document.getElementById("calibrateBtn").textContent =
-          "GYRO UNAVAILABLE";
-      }
-    }, 500);
-
-  } catch (error) {
     alert("Could not access the gyroscope: " + error.message);
+
   }
 }
 
-document.getElementById("calibrateBtn")
-  .addEventListener("click", enableGyro);
+/* CALIBRATION */
 
-function setupPedal(id, type) {
+function calibrateGyro() {
+
+  if (!gyroEnabled) return;
+
+  calibrationSamples = [];
+  calibrating = true;
+
+  calibrateBtn.textContent = "HOLD PHONE STILL...";
+
+  setTimeout(() => {
+
+    calibrating = false;
+
+    if (calibrationSamples.length < 3) {
+
+      calibrateBtn.textContent = "GYRO UNAVAILABLE";
+
+      alert(
+        "No gyroscope data received. Check browser permissions and HTTPS."
+      );
+
+      return;
+    }
+
+    const sum = calibrationSamples.reduce(
+      (total,value) => total + value,0
+    );
+
+    gyroBaseline = sum / calibrationSamples.length;
+
+    updateSteering(0);
+
+    calibrateBtn.textContent = "GYRO CALIBRATED";
+
+  },900);
+}
+
+calibrateBtn.addEventListener("click",enableGyro);
+
+/* KEEP NEUTRAL POSITION WHEN SCREEN ROTATES */
+
+function handleScreenRotation() {
+
+  if (!gyroEnabled || !lastOrientationEvent) return;
+
+  const newTilt = getHorizontalTilt(lastOrientationEvent);
+
+  if (Number.isFinite(newTilt)) {
+    gyroBaseline = newTilt;
+    updateSteering(0);
+  }
+}
+
+window.addEventListener("orientationchange",() => {
+  setTimeout(handleScreenRotation,300);
+});
+
+if (screen.orientation) {
+  screen.orientation.addEventListener(
+    "change",
+    () => setTimeout(handleScreenRotation,200)
+  );
+}
+
+/* PEDALS */
+
+function setupPedal(id,type) {
+
   const element = document.getElementById(id);
 
   const press = (event) => {
+
     event.preventDefault();
 
     if (type === "throttle") throttle = 1;
@@ -571,27 +924,33 @@ function setupPedal(id, type) {
     } catch {}
   };
 
-  const release = (event) => {
+  const release = () => {
+
     if (type === "throttle") throttle = 0;
     if (type === "brake") brake = 0;
 
     element.classList.remove("active");
   };
 
-  element.addEventListener("pointerdown", press);
-  element.addEventListener("pointerup", release);
-  element.addEventListener("pointercancel", release);
-  element.addEventListener("lostpointercapture", release);
+  element.addEventListener("pointerdown",press);
+  element.addEventListener("pointerup",release);
+  element.addEventListener("pointercancel",release);
+  element.addEventListener("lostpointercapture",release);
 }
 
-setupPedal("throttle", "throttle");
-setupPedal("brake", "brake");
+setupPedal("throttle","throttle");
+setupPedal("brake","brake");
 
-document.querySelectorAll(".game-button").forEach((element) => {
+/* ACTION BUTTONS */
+
+document.querySelectorAll(".game-button").forEach(element => {
+
   const name = element.dataset.button;
 
   const press = (event) => {
+
     event.preventDefault();
+
     buttons[name] = true;
     element.classList.add("active");
 
@@ -605,23 +964,34 @@ document.querySelectorAll(".game-button").forEach((element) => {
     element.classList.remove("active");
   };
 
-  element.addEventListener("pointerdown", press);
-  element.addEventListener("pointerup", release);
-  element.addEventListener("pointercancel", release);
-  element.addEventListener("lostpointercapture", release);
+  element.addEventListener("pointerdown",press);
+  element.addEventListener("pointerup",release);
+  element.addEventListener("pointercancel",release);
+  element.addEventListener("lostpointercapture",release);
 });
 
-window.addEventListener("blur", () => {
+/* RESET INPUTS WHEN APP LOSES FOCUS */
+
+function releaseAllInputs() {
+
   throttle = 0;
   brake = 0;
 
-  Object.keys(buttons).forEach(key => buttons[key] = false);
+  Object.keys(buttons).forEach(key => {
+    buttons[key] = false;
+  });
 
   document.querySelectorAll(".active").forEach(element => {
     element.classList.remove("active");
   });
-});
-</script>
+}
 
+window.addEventListener("blur",releaseAllInputs);
+
+document.addEventListener("visibilitychange",() => {
+  if (document.hidden) releaseAllInputs();
+});
+
+</script>
 </body>
 </html>
