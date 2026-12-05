@@ -2,10 +2,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#090d14">
-<title>REDLINE Controller</title>
+
+<link rel="manifest" href="/wasd/manifest.json">
+
+<meta name="theme-color" content="#090909">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
@@ -993,5 +999,20 @@ document.addEventListener("visibilitychange",() => {
 });
 
 </script>
+  
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/wasd/sw.js", {
+      scope: "/wasd/"
+    }).then((registration) => {
+      console.log("REDLINE V2 Service Worker registered!");
+    }).catch((error) => {
+      console.error("Service Worker registration failed:", error);
+    });
+  });
+}
+</script>
+
 </body>
 </html>
