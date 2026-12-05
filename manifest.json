@@ -1,7 +1,7 @@
 
 {
-  "name": "REDLINE V2",
-  "short_name": "REDLINE V2",
+  "name": "WASD",
+  "short_name": "WASD",
   "id": "/wasd/",
   "start_url": "/wasd/",
   "scope": "/wasd/",
